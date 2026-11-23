@@ -837,3 +837,17 @@ a.stat-card:hover { transform: translateY(-2px); }
     .loja-filtros-grid, .vitrine, .loja-produto, .loja-hero { grid-template-columns: 1fr; }
     .loja-hero { display: block; }
 }
+
+.btn-setup {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: #3498db;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-setup:hover {
+    background-color: #2980b9;
+}
