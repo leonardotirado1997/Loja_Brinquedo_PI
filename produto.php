@@ -8,6 +8,8 @@ if (!banco_tem_tabelas()) {
     exibir_instalacao();
 }
 
+$clienteLogado = cliente_autenticado();
+
 $id = (int) ($_GET['id'] ?? 0);
 $stmt = db()->prepare(
     "SELECT p.id, p.nome, p.descricao, p.preco, p.estoque, p.faixa_etaria, p.marca, p.codigo,

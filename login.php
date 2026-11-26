@@ -80,8 +80,7 @@ require __DIR__ . '/includes/head.php';
                 <label for="senha">Senha</label>
                 <input id="senha" name="senha" type="password" required autocomplete="current-password">
             </div>
-            <button class="btn btn-primary btn-block" type="submit">Entrar</button>
-            <a href="setup.php" class="btn-setup">Configurar sistema</a>    
+            <button class="btn btn-primary btn-block" type="submit">Entrar</button>     
         </form>
         <p class="loja-atalho"><a href="<?= e(base_url('loja.php')) ?>">Ver os brinquedos da loja</a></p>
     </section>

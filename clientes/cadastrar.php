@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/includes/bootstrap.php';
+require_once __DIR__ . '/../includes/bootstrap.php';
 
 $form = [
     'nome' => '',
@@ -77,14 +77,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         flash('sucesso', 'Cadastro realizado com sucesso!');
 
-        redirect('login.php');
+        redirect('clientes/login.php');
     }
 }
 
 $pageTitle = 'Cadastro de Cliente';
 $bodyClass = 'guest-body';
 
-require __DIR__ . '/includes/head.php';
+require __DIR__ . '/../includes/head.php';  
 
 ?>
 
@@ -192,10 +192,10 @@ require __DIR__ . '/includes/head.php';
 
         <p class="help">
             Já possui uma conta?
-            <a href="<?= e(base_url('login_cliente.php')) ?>">Faça login</a>.
+            <a href="<?= e(base_url('clientes/login.php')) ?>">Faça login</a>.
         </p>
 
     </section>
 </main>
 
-<?php require __DIR__ . '/includes/guest-footer.php'; ?>
+<?php require __DIR__ . '/../includes/guest-footer.php'; ?>

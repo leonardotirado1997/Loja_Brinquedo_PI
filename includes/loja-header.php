@@ -1,13 +1,12 @@
 <?php
 
-declare(strict_types=1);
 
 $pageTitle = $pageTitle ?? 'Loja';
 $bodyClass = 'loja-body';
 
 require __DIR__ . '/head.php';
 
-$cliente = null;
+$cliente = $clienteLogado ?? null;
 
 ?>
 
@@ -16,10 +15,7 @@ $cliente = null;
 <header class="loja-topo">
 
     <a class="brand" href="<?= e(base_url('loja.php')) ?>">
-        <img src="<?= e(asset('img/logo-mark.svg')) ?>"
-             width="44"
-             height="44"
-             alt="">
+        <img src="<?= e(asset('img/logo-mark.svg')) ?>" width="44" height="44" alt="">
 
         <span>Toy <strong>Mania</strong></span>
     </a>
@@ -29,6 +25,7 @@ $cliente = null;
         <a href="<?= e(base_url('loja.php')) ?>">
             Brinquedos
         </a>
+        <a href="<?= e(base_url('carrinho.php')) ?>">Meu carrinho</a>
 
         <?php if ($cliente): ?>
 
@@ -36,7 +33,7 @@ $cliente = null;
                 Olá, <?= e(primeiro_nome((string) $cliente['nome'])) ?>!
             </span>
 
-            <form method="post" action="<?= e(base_url('logout_cliente.php')) ?>">
+            <form method="post" action="<?= e(base_url('clientes/logout.php')) ?>">
                 <?= csrf_field() ?>
 
                 <button class="btn btn-ghost btn-small" type="submit">
@@ -46,20 +43,17 @@ $cliente = null;
 
         <?php else: ?>
 
-            <a class="btn btn-ghost btn-small"
-               href="<?= e(base_url('login_cliente.php')) ?>">
+            <a class="btn btn-ghost btn-small" href="<?= e(base_url('clientes/login.php')) ?>">
                 Entrar
             </a>
 
-            <a class="btn btn-primary btn-small"
-               href="<?= e(base_url('cadastrar_clientes.php')) ?>">
+            <a class="btn btn-primary btn-small" href="<?= e(base_url('clientes/cadastrar.php')) ?>">
                 Cadastrar-se
             </a>
 
         <?php endif; ?>
 
-        <a class="btn btn-ghost btn-small"
-           href="<?= e(base_url('login.php')) ?>">
+        <a class="btn btn-ghost btn-small" href="<?= e(base_url('login.php')) ?>">
             Área da equipe
         </a>
 

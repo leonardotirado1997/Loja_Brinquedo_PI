@@ -10,6 +10,26 @@ require_once __DIR__ . '/includes/bootstrap.php';
 if (!banco_tem_tabelas()) {
     exibir_instalacao();
 }
+$clienteLogado = null;
+
+if (!empty($_SESSION['cliente_id'])) {
+    $stmtCliente = db()->prepare(
+        'SELECT id, nome, email, telefone
+         FROM clientes
+         WHERE id = :id
+         LIMIT 1'
+    );
+
+    $stmtCliente->execute([
+        'id' => (int) $_SESSION['cliente_id']
+    ]);
+
+    $clienteLogado = $stmtCliente->fetch();
+
+    if (!$clienteLogado) {
+        unset($_SESSION['cliente_id']);
+    }
+}
 
 $busca = trim((string) ($_GET['busca'] ?? ''));
 $categoria = (int) ($_GET['categoria'] ?? 0);

@@ -392,7 +392,7 @@ function html_paginacao(int $pagina, int $totalPaginas, string $arquivo, array $
             return '<span class="is-disabled">' . e($rotulo) . '</span>';
         }
 
-        $params['page'] = $numero;
+        $params['page'] = $numero;  
         $href = base_url($arquivo . '?' . http_build_query($params));
 
         return '<a href="' . e($href) . '">' . e($rotulo) . '</a>';

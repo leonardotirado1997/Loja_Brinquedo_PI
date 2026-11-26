@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 $pageTitle = $pageTitle ?? APP_NAME;
 $bodyClass = $bodyClass ?? '';
 ?>
