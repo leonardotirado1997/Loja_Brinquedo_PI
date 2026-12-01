@@ -105,7 +105,7 @@ a { color: #00838f; }
     padding: 4px 8px 18px;
 }
 
-.brand strong { color: var(--turquesa); font-weight: 700; }
+.brand strong { color: var(--amarelo); font-weight: 700; }
 
 .sidebar nav { display: flex; flex-direction: column; gap: 4px; }
 
@@ -625,7 +625,7 @@ a.stat-card:hover { transform: translateY(-2px); }
     box-shadow: 0 20px 60px rgba(45, 45, 45, 0.08);
 }
 
-.guest-logo { display: block; width: min(280px, 100%); height: auto; margin: 0 auto 8px; }
+.guest-logo { display: block; width: min(80px, 100%); height: auto; margin: 1 auto 8px; }
 .guest-mark { width: 72px; height: 72px; display: block; margin: 0 auto 8px; }
 .guest-card h1 { text-align: center; font-size: 32px; margin-top: 8px; }
 .guest-card .field { margin-bottom: 14px; }
@@ -850,4 +850,161 @@ a.stat-card:hover { transform: translateY(-2px); }
 
 .btn-setup:hover {
     background-color: #2980b9;
+}
+/* =====================================
+   CARROSSEL PRINCIPAL - TOY MANIA
+===================================== */
+
+.loja-carrossel {
+    position: relative;
+    width: 100%;
+    margin: 20px auto 30px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #fff5e9;
+    aspect-ratio: 3 / 1;
+}
+
+.carrossel-slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.carrossel-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease;
+}
+
+.carrossel-slide.ativo {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+.carrossel-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Setas */
+
+.carrossel-seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.9);
+    color: #0756c9;
+
+    font-size: 23px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.carrossel-seta:hover {
+    background: #ffcf19;
+    color: #063d9e;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carrossel-anterior {
+    left: 15px;
+}
+
+.carrossel-proximo {
+    right: 15px;
+}
+
+/* Indicadores */
+
+.carrossel-indicadores {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+
+    display: flex;
+    gap: 9px;
+}
+
+.carrossel-indicador {
+    width: 11px;
+    height: 11px;
+
+    border: 2px solid white;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+
+    padding: 0;
+    transition: 0.3s;
+}
+
+.carrossel-indicador.ativo {
+    width: 28px;
+    border-radius: 10px;
+    background: #ffca05;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+
+    .loja-carrossel {
+        margin: 12px auto 22px;
+        border-radius: 12px;
+    }
+
+    .carrossel-seta {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+
+    .carrossel-anterior {
+        left: 7px;
+    }
+
+    .carrossel-proximo {
+        right: 7px;
+    }
+
+    .carrossel-indicadores {
+        bottom: 7px;
+        gap: 6px;
+    }
+
+    .carrossel-indicador {
+        width: 8px;
+        height: 8px;
+    }
+
+    .carrossel-indicador.ativo {
+        width: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carrossel-slide,
+    .carrossel-seta,
+    .carrossel-indicador {
+        transition: none;
+    }
 }

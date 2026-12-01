@@ -18,7 +18,7 @@ require __DIR__ . '/head.php';
                 <?= icon('menu') ?>
             </button>
             <a class="topbar-brand" href="<?= e(base_url('index.php')) ?>">
-                <img src="<?= e(asset('img/logo-mark.svg')) ?>" width="36" height="36" alt="">
+                <img src="<?= e(asset('img/logo-1.png')) ?>" width="36" height="36" alt="">
                 <span>Toy Mania</span>
             </a>
             <div class="topbar-title"><?= e($pageTitle) ?></div>

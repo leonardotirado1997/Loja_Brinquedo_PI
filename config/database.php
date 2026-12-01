@@ -66,7 +66,7 @@ function falha_banco(PDOException $e): void
     $detalhe = APP_DEBUG ? $e->getMessage() : '';
 
     http_response_code(500);
-    $logo = function_exists('asset') ? asset('img/logo-mark.svg') : '';
+    $logo = function_exists('asset') ? asset('img/logo-1.png') : '';
     $css = function_exists('asset') ? asset('css/style.css') : '';
 
     echo '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">';

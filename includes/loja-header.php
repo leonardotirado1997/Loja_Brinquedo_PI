@@ -15,16 +15,13 @@ $cliente = $clienteLogado ?? null;
 <header class="loja-topo">
 
     <a class="brand" href="<?= e(base_url('loja.php')) ?>">
-        <img src="<?= e(asset('img/logo-mark.svg')) ?>" width="44" height="44" alt="">
+        <img src="<?= e(asset('img/logo-1.png')) ?>" width="44" height="44" alt="">
 
         <span>Toy <strong>Mania</strong></span>
     </a>
 
     <nav class="loja-nav" aria-label="Loja">
 
-        <a href="<?= e(base_url('loja.php')) ?>">
-            Brinquedos
-        </a>
         <a href="<?= e(base_url('carrinho.php')) ?>">Meu carrinho</a>
 
         <?php if ($cliente): ?>

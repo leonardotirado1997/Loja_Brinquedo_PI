@@ -59,7 +59,7 @@ require __DIR__ . '/includes/head.php';
 ?>
 <main class="guest">
     <section class="guest-card">
-        <img class="guest-logo" src="<?= e(asset('img/logo.svg')) ?>" alt="Toy Mania">
+        <img class="guest-logo" src="<?= e(asset('img/logo-1.png')) ?>" alt="Toy Mania">
         <?php if ($jaInstalado): ?>
             <h1>Configuração encerrada</h1>
             <p class="subtitle">O sistema já possui um administrador. Por segurança, esta tela não cria outro acesso.</p>

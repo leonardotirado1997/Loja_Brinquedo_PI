@@ -12,7 +12,7 @@ $itens = [
 ?>
 <aside class="sidebar" id="sidebar">
     <a class="brand" href="<?= e(base_url('index.php')) ?>">
-        <img src="<?= e(asset('img/logo-mark.svg')) ?>" width="44" height="44" alt="">
+        <img src="<?= e(asset('img/logo-1.png')) ?>" width="44" height="44" alt="">
         <span>Toy <strong>Mania</strong></span>
     </a>
 

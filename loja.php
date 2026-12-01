@@ -119,12 +119,76 @@ $temFiltro = $paramsPaginacao !== [];
 $pageTitle = 'Brinquedos';
 require __DIR__ . '/includes/loja-header.php';
 ?>
-<section class="loja-hero">
-    <div>
-        <p class="loja-selo">Loja de brinquedos</p>
-        <h1>Encontre o próximo brinquedo</h1>
-        <p>Estes são os produtos cadastrados pela equipe da Toy Mania. Escolha por categoria, idade ou preço.</p>
+<section class="loja-carrossel" aria-label="Destaques da Toy Mania">
+
+    <div class="carrossel-slides">
+
+        <div class="carrossel-slide ativo">
+            <img
+                src="<?= e(asset('img/banners/banner-1.png')) ?>"
+                alt="Aniversário da Toy Mania com ofertas especiais"
+            >
+        </div>
+
+        <div class="carrossel-slide">
+            <img
+                src="<?= e(asset('img/banners/banner-2.png')) ?>"
+                alt="Oferta relâmpago da Toy Mania"
+                loading="lazy"
+            >
+        </div>
+
+        <div class="carrossel-slide">
+            <img
+                src="<?= e(asset('img/banners/banner-3.png')) ?>"
+                alt="Diversão em dobro na Toy Mania"
+                loading="lazy"
+            >
+        </div>
+
+        <div class="carrossel-slide">
+            <img
+                src="<?= e(asset('img/banners/banner-4.png')) ?>"
+                alt="Novidades da Toy Mania"
+                loading="lazy"
+            >
+        </div>
+
     </div>
+
+    <button class="carrossel-seta carrossel-anterior"
+        type="button"
+        aria-label="Banner anterior">
+        &#10094;
+    </button>
+
+    <button class="carrossel-seta carrossel-proximo"
+        type="button"
+        aria-label="Próximo banner">
+        &#10095;
+    </button>
+
+    <div class="carrossel-indicadores" aria-label="Escolher banner">
+
+        <button class="carrossel-indicador ativo"
+            type="button"
+            aria-label="Ir para o banner 1"
+            aria-current="true"></button>
+
+        <button class="carrossel-indicador"
+            type="button"
+            aria-label="Ir para o banner 2"></button>
+
+        <button class="carrossel-indicador"
+            type="button"
+            aria-label="Ir para o banner 3"></button>
+
+        <button class="carrossel-indicador"
+            type="button"
+            aria-label="Ir para o banner 4"></button>
+
+    </div>
+
 </section>
 
 <section class="card loja-filtros">
@@ -202,4 +266,6 @@ require __DIR__ . '/includes/loja-header.php';
     </section>
     <?= html_paginacao($pagina, $totalPaginas, 'loja.php', $paramsPaginacao) ?>
 <?php endif; ?>
+<script src="<?= e(asset('js/carrossel.js')) ?>" defer></script>
+
 <?php require __DIR__ . '/includes/loja-footer.php'; ?>

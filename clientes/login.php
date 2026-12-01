@@ -46,7 +46,7 @@ require __DIR__ . '/../includes/head.php';
 <main class="guest">
     <section class="guest-card">
 
-        <img class="guest-logo" src="<?= e(asset('img/logo.svg')) ?>" alt="Toy Mania">
+        <img class="guest-logo" src="<?= e(asset('img/logo-1.png')) ?>" alt="Toy Mania">
 
         <h1>Entrar</h1>
 
