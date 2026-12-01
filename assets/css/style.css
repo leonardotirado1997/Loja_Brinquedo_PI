@@ -618,16 +618,25 @@ a.stat-card:hover { transform: translateY(-2px); }
 }
 
 .guest-card {
-    width: min(460px, 100%);
+    width: min(460px, calc(100vw - 48px));
     background: #fff;
     border-radius: 28px;
     padding: 36px 32px;
     box-shadow: 0 20px 60px rgba(45, 45, 45, 0.08);
 }
 
-.guest-logo { display: block; width: min(80px, 100%); height: auto; margin: 1 auto 8px; }
+.guest-logo { display: block; width: min(80px, 100%); height: auto; margin: 0 auto 8px; }
+.guest-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+.guest-heading .guest-logo { width: 46px; margin: 0; flex: 0 0 auto; }
 .guest-mark { width: 72px; height: 72px; display: block; margin: 0 auto 8px; }
 .guest-card h1 { text-align: center; font-size: 32px; margin-top: 8px; }
+.guest-card .guest-heading h1 { margin: 0; text-align: left; }
 .guest-card .field { margin-bottom: 14px; }
 .loja-atalho { text-align: center; margin-top: 16px; }
 .subtitle { text-align: center; color: var(--texto-suave); margin: 6px 0 22px; }
@@ -662,6 +671,8 @@ a.stat-card:hover { transform: translateY(-2px); }
     .search-bar { display: grid; }
     .user-chip strong, .user-chip small, .hide-sm, .topbar-title { display: none; }
     .guest-card { padding: 28px 20px; }
+    .guest-heading .guest-logo { width: 40px; }
+    .guest-card .guest-heading h1 { font-size: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

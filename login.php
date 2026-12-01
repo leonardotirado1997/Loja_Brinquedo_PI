@@ -66,8 +66,10 @@ require __DIR__ . '/includes/head.php';
 ?>
 <main class="guest">
     <section class="guest-card">
-        <img class="guest-logo" src="<?= e(asset('img/logo-1.png')) ?>" alt="Toy Mania">
-        <h1>Entrar</h1>
+        <div class="guest-heading">
+            <img class="guest-logo" src="<?= e(asset('img/logo-1.png')) ?>" alt="Toy Mania">
+            <h1>Entrar</h1>
+        </div>
         <p class="subtitle">Painel administrativo da loja de brinquedos.</p>
         <?php render_flash(); ?>
         <form method="post" action="">
