@@ -99,6 +99,55 @@ CREATE TABLE IF NOT EXISTS produto_imagens (
   CONSTRAINT chk_imagem_principal CHECK (principal IN (0, 1))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS carrinho_itens (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  cliente_id INT NOT NULL,
+  produto_id INT UNSIGNED NOT NULL,
+  quantidade INT UNSIGNED NOT NULL,
+  atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_carrinho_cliente_produto (cliente_id, produto_id),
+  KEY idx_carrinho_cliente (cliente_id),
+  CONSTRAINT fk_carrinho_produto
+    FOREIGN KEY (produto_id) REFERENCES produtos (id)
+    ON UPDATE CASCADE ON DELETE CASCADE,
+  CONSTRAINT chk_carrinho_quantidade CHECK (quantidade > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS pedidos (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  cliente_id INT NOT NULL,
+  status ENUM('aguardando_pagamento', 'pago', 'cancelado') NOT NULL,
+  forma_pagamento ENUM('credito', 'debito', 'pix', 'boleto') NOT NULL,
+  total DECIMAL(10,2) NOT NULL,
+  resumo_pagamento VARCHAR(160) NULL,
+  codigo_pagamento VARCHAR(180) NULL,
+  vencimento DATE NULL,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_pedidos_cliente (cliente_id, criado_em),
+  KEY idx_pedidos_status (status),
+  CONSTRAINT chk_pedidos_total CHECK (total > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS pedido_itens (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  pedido_id INT UNSIGNED NOT NULL,
+  produto_id INT UNSIGNED NOT NULL,
+  nome VARCHAR(180) NOT NULL,
+  preco_unitario DECIMAL(10,2) NOT NULL,
+  quantidade INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_pedido_itens_pedido (pedido_id),
+  CONSTRAINT fk_pedido_itens_pedido
+    FOREIGN KEY (pedido_id) REFERENCES pedidos (id)
+    ON UPDATE CASCADE ON DELETE CASCADE,
+  CONSTRAINT fk_pedido_itens_produto
+    FOREIGN KEY (produto_id) REFERENCES produtos (id)
+    ON UPDATE CASCADE ON DELETE RESTRICT,
+  CONSTRAINT chk_pedido_item_quantidade CHECK (quantidade > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Categorias iniciais para a loja já abrir com o catálogo organizado.
 -- Não há funcionário nem senha neste arquivo.
 INSERT IGNORE INTO categorias (nome, descricao, status) VALUES

@@ -8,6 +8,7 @@ $itens = [
     'funcionarios' => ['Funcionários', 'funcionarios/index.php', 'usuarios'],
     'produtos' => ['Produtos', 'produtos/index.php', 'caixa'],
     'categorias' => ['Categorias', 'categorias/index.php', 'etiqueta'],
+    'pedidos' => ['Pedidos', 'pedidos/index.php', 'carrinho'],
 ];
 ?>
 <aside class="sidebar" id="sidebar">

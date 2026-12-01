@@ -25,6 +25,10 @@ function icon(string $nome): string
         'estrela' => '<path d="M12 3l2.7 5.5L21 9.2l-4.5 4.3L17.5 20 12 17.2 6.5 20l1-6.5L3 9.2l6.3-.7Z"/>',
         'alerta' => '<path d="M12 3 2.8 19h18.4L12 3z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
         'check' => '<path d="M20 6 9 17l-5-5"/>',
+        'carrinho' => '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+        'cartao' => '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+        'pix' => '<path d="m12 2 3.2 3.2L12 8.4 8.8 5.2 12 2z"/><path d="m12 15.6 3.2 3.2L12 22l-3.2-3.2L12 15.6z"/><path d="m2 12 3.2-3.2L8.4 12 5.2 15.2 2 12z"/><path d="m15.6 12 3.2-3.2L22 12l-3.2 3.2L15.6 12z"/>',
+        'boleto' => '<path d="M4 5v14"/><path d="M8 5v14"/><path d="M11 5v14"/><path d="M15 5v14"/><path d="M18 5v14"/><path d="M21 5v14"/>',
     ];
 
     $corpo = $icones[$nome] ?? '';

@@ -8,6 +8,7 @@ require_once __DIR__ . '/icons.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/cliente-auth.php';
+require_once __DIR__ . '/vendas.php';
 require_once __DIR__ . '/validacao.php';
 require_once __DIR__ . '/consultas.php';
 require_once __DIR__ . '/uploads.php';

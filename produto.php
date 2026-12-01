@@ -69,6 +69,14 @@ require __DIR__ . '/includes/loja-header.php';
         <p class="loja-preco"><?= e(dinheiro($produto['preco'])) ?></p>
         <?php if ((int) $produto['estoque'] > 0): ?>
             <p><span class="badge badge-sucesso">Disponível</span></p>
+            <form class="comprar-form" method="post" action="<?= e(base_url('carrinho.php')) ?>">
+                <?= csrf_field() ?>
+                <input type="hidden" name="acao" value="adicionar">
+                <input type="hidden" name="produto_id" value="<?= (int) $produto['id'] ?>">
+                <label for="quantidade">Quantidade</label>
+                <input id="quantidade" name="quantidade" type="number" min="1" max="<?= (int) $produto['estoque'] ?>" value="1" required>
+                <button class="btn btn-primary" type="submit"><?= icon('carrinho') ?> Adicionar ao carrinho</button>
+            </form>
         <?php else: ?>
             <p><span class="badge badge-erro">Esgotado</span></p>
         <?php endif; ?>

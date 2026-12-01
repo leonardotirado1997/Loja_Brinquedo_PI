@@ -7,6 +7,7 @@ $bodyClass = 'loja-body';
 require __DIR__ . '/head.php';
 
 $cliente = $clienteLogado ?? null;
+$itensCarrinho = $cliente ? carrinho_quantidade((int) $cliente['id']) : 0;
 
 ?>
 
@@ -22,9 +23,19 @@ $cliente = $clienteLogado ?? null;
 
     <nav class="loja-nav" aria-label="Loja">
 
-        <a href="<?= e(base_url('carrinho.php')) ?>">Meu carrinho</a>
+        <a class="carrinho-link" href="<?= e(base_url('carrinho.php')) ?>" aria-label="Carrinho<?= $itensCarrinho > 0 ? ', ' . $itensCarrinho . ' itens' : '' ?>">
+            <span class="carrinho-icone">
+                <?= icon('carrinho') ?>
+                <?php if ($itensCarrinho > 0): ?>
+                    <span class="carrinho-selo"><?= $itensCarrinho > 99 ? '99+' : $itensCarrinho ?></span>
+                <?php endif; ?>
+            </span>
+            <span>Carrinho</span>
+        </a>
 
         <?php if ($cliente): ?>
+
+            <a href="<?= e(base_url('meus-pedidos.php')) ?>">Pedidos</a>
 
             <span class="cliente-boas-vindas">
                 Olá, <?= e(primeiro_nome((string) $cliente['nome'])) ?>!
@@ -59,3 +70,4 @@ $cliente = $clienteLogado ?? null;
 </header>
 
 <main class="loja-main" id="conteudo">
+<?php render_flash(); ?>

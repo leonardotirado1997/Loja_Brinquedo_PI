@@ -32,9 +32,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $_SESSION['cliente_id'] = (int) $cliente['id'];
 
-    flash('sucesso', 'Bem-vindo, ' . primeiro_nome((string) $cliente['nome']) . '!');
+    $destino = destino_depois_login();
+    $mensagem = 'Bem-vindo, ' . primeiro_nome((string) $cliente['nome']) . '!';
 
-    redirect('loja.php');
+    if (!empty($_SESSION['carrinho_pendente']) && is_array($_SESSION['carrinho_pendente'])) {
+        $pendente = $_SESSION['carrinho_pendente'];
+        unset($_SESSION['carrinho_pendente']);
+        $resultado = adicionar_ao_carrinho(
+            (int) $cliente['id'],
+            (int) ($pendente['produto_id'] ?? 0),
+            (int) ($pendente['quantidade'] ?? 1)
+        );
+        if ($resultado === 'ok' || $resultado === 'ajustado') {
+            $mensagem .= ' O brinquedo entrou no carrinho.';
+            $destino = 'carrinho.php';
+        } else {
+            flash('erro', $resultado);
+            redirect('loja.php');
+        }
+    }
+
+    flash('sucesso', $mensagem);
+    redirect($destino);
 }
 
 $pageTitle = 'Entrar';

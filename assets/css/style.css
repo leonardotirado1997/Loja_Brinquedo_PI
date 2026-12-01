@@ -1019,3 +1019,173 @@ a.stat-card:hover { transform: translateY(-2px); }
         transition: none;
     }
 }
+
+.carrinho-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.carrinho-icone {
+    position: relative;
+    display: inline-flex;
+}
+
+.carrinho-selo {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--acao);
+    color: #fff;
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.page-head h1 .icon { width: 28px; height: 28px; vertical-align: -5px; }
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.7fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.carrinho-lista { padding-top: 6px; padding-bottom: 6px; }
+
+.carrinho-item {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--linha);
+}
+
+.carrinho-item:last-child { border-bottom: 0; }
+
+.carrinho-item img,
+.carrinho-sem-foto {
+    width: 84px;
+    height: 84px;
+    border-radius: 14px;
+    object-fit: cover;
+    background: #fff8e1;
+}
+
+.carrinho-sem-foto {
+    display: grid;
+    place-items: center;
+    color: #d4a017;
+}
+
+.carrinho-item h2 { font-size: 20px; margin-bottom: 2px; }
+.carrinho-item h2 a { color: inherit; text-decoration: none; }
+.carrinho-item h2 a:hover { text-decoration: underline; }
+.carrinho-item.is-problema { background: #fff8f7; border-radius: 12px; padding-left: 10px; padding-right: 10px; }
+
+.carrinho-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.carrinho-acoes input {
+    width: 72px;
+    border: 1px solid #d9dde3;
+    border-radius: 10px;
+    padding: 8px 10px;
+}
+
+.qtd-campo { font-size: 13px; font-weight: 600; }
+.carrinho-subtotal { font-family: var(--display); font-size: 20px; }
+
+.carrinho-resumo h2 { margin-bottom: 12px; }
+.carrinho-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 12px 0;
+    font-size: 18px;
+}
+.carrinho-total strong { font-family: var(--display); font-size: 28px; }
+.carrinho-resumo a { font-weight: 600; }
+
+.resumo-itens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.resumo-itens li { display: flex; justify-content: space-between; gap: 12px; }
+.resumo-itens small { color: var(--texto-suave); }
+
+.pagamento-opcoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    border: 0;
+    margin: 0 0 16px;
+    padding: 0;
+}
+
+.pagamento-opcoes legend {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    padding: 0;
+}
+
+.pagamento-opcao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--linha);
+    border-radius: 14px;
+    padding: 12px;
+    cursor: pointer;
+    background: #fff;
+}
+
+.pagamento-opcao:has(input:checked) {
+    border-color: var(--acao);
+    box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.15);
+}
+
+.pagamento-opcao input { accent-color: var(--acao); }
+.pagamento-painel { margin-bottom: 16px; }
+.pagamento-painel p { color: var(--texto-suave); margin-bottom: 12px; }
+
+.codigo-pagamento {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    background: var(--fundo-suave);
+    border-radius: 12px;
+    padding: 12px;
+    word-break: break-all;
+    margin: 8px 0 14px;
+}
+
+.comprar-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0 16px;
+}
+
+.comprar-form label { font-weight: 600; }
+.comprar-form input {
+    width: 76px;
+    border: 1px solid #d9dde3;
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+@media (max-width: 800px) {
+    .checkout-layout, .pagamento-opcoes, .carrinho-item { grid-template-columns: 1fr; }
+    .carrinho-subtotal { justify-self: start; }
+}
