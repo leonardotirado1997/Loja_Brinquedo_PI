@@ -35,6 +35,14 @@ CREATE TABLE IF NOT EXISTS funcionarios (
   KEY idx_funcionarios_status (status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+create table clientes(
+id int auto_increment primary key,
+nome varchar(100),
+email varchar(100),
+senha varchar (100),
+telefone varchar (20) null
+);
+
 CREATE TABLE IF NOT EXISTS categorias (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   nome VARCHAR(100) NOT NULL,
