@@ -94,8 +94,10 @@
         }
 
         form.dataset.locking = "1";
-        const botao = form.querySelector('[type="submit"]');
-        if (botao instanceof HTMLButtonElement) botao.disabled = true;
+        const botao = event.submitter;
+        window.setTimeout(function () {
+            if (botao instanceof HTMLButtonElement) botao.disabled = true;
+        }, 0);
     });
 
     document.addEventListener("click", function (event) {

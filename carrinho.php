@@ -106,9 +106,10 @@ require __DIR__ . '/includes/loja-header.php';
                         <form class="carrinho-acoes" method="post" action="">
                             <?= csrf_field() ?>
                             <input type="hidden" name="produto_id" value="<?= $item['produto_id'] ?>">
+                            <input type="hidden" name="acao" value="atualizar">
                             <label class="qtd-campo" for="qtd-<?= $item['produto_id'] ?>">Qtd</label>
                             <input id="qtd-<?= $item['produto_id'] ?>" name="quantidade" type="number" min="1" max="<?= max(1, $item['estoque']) ?>" value="<?= $item['quantidade'] ?>" <?= $item['estoque'] < 1 ? 'disabled' : '' ?>>
-                            <button class="btn btn-ghost btn-small" type="submit" name="acao" value="atualizar">Atualizar</button>
+                            <button class="btn btn-ghost btn-small" type="submit">Atualizar</button>
                             <button class="btn btn-danger btn-small" type="submit" name="acao" value="remover">Remover</button>
                         </form>
                     </div>

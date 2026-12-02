@@ -85,7 +85,8 @@ if (!empty($pedido['vencimento'])) {
         <?php endif; ?>
 
         <?php if ($pedido['forma_pagamento'] === 'boleto' && $pedido['codigo_pagamento']): ?>
-            <p class="help">Linha digitável de demonstração<?= $vencimento !== '' ? '. Vencimento em ' . e($vencimento) : '' ?>.</p>
+            <p class="help">Linha digitável de
+                demonstração<?= $vencimento !== '' ? '. Vencimento em ' . e($vencimento) : '' ?>.</p>
             <p class="codigo-pagamento"><?= e((string) $pedido['codigo_pagamento']) ?></p>
         <?php endif; ?>
 

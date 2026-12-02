@@ -58,7 +58,9 @@ require __DIR__ . '/includes/loja-header.php';
                 <tbody>
                     <?php foreach ($pedidos as $pedido): ?>
                         <tr>
-                            <td><a href="<?= e(base_url('pedido.php?id=' . (int) $pedido['id'])) ?>">#<?= (int) $pedido['id'] ?></a></td>
+                            <td><a
+                                    href="<?= e(base_url('pedido.php?id=' . (int) $pedido['id'])) ?>">#<?= (int) $pedido['id'] ?></a>
+                            </td>
                             <td><?= e(data_br((string) $pedido['criado_em'])) ?></td>
                             <td><?= e(rotulo_pagamento((string) $pedido['forma_pagamento'])) ?></td>
                             <td><?= e(dinheiro($pedido['total'])) ?></td>
