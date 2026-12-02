@@ -48,14 +48,16 @@ require __DIR__ . '/includes/loja-header.php';
 <article class="loja-produto">
     <div class="loja-galeria" data-galeria>
         <?php if ($principal): ?>
-            <img class="loja-foto-principal" data-galeria-principal src="<?= e(url_upload((string) $principal)) ?>" alt="<?= e('Foto de ' . $produto['nome']) ?>">
+            <img class="loja-foto-principal" data-galeria-principal src="<?= e(url_upload((string) $principal)) ?>"
+                alt="<?= e('Foto de ' . $produto['nome']) ?>">
         <?php else: ?>
             <span class="vitrine-sem-foto loja-foto-principal" aria-hidden="true"><?= icon('imagem') ?></span>
         <?php endif; ?>
         <?php if (count($imagens) > 1): ?>
             <div class="loja-miniaturas">
                 <?php foreach ($imagens as $indice => $imagem): ?>
-                    <button class="loja-miniatura<?= $indice === 0 ? ' is-ativa' : '' ?>" type="button" data-galeria-item data-src="<?= e(url_upload((string) $imagem['caminho'])) ?>" aria-label="Ver foto <?= $indice + 1 ?>">
+                    <button class="loja-miniatura<?= $indice === 0 ? ' is-ativa' : '' ?>" type="button" data-galeria-item
+                        data-src="<?= e(url_upload((string) $imagem['caminho'])) ?>" aria-label="Ver foto <?= $indice + 1 ?>">
                         <img src="<?= e(url_upload((string) $imagem['caminho'])) ?>" alt="">
                     </button>
                 <?php endforeach; ?>
@@ -74,7 +76,8 @@ require __DIR__ . '/includes/loja-header.php';
                 <input type="hidden" name="acao" value="adicionar">
                 <input type="hidden" name="produto_id" value="<?= (int) $produto['id'] ?>">
                 <label for="quantidade">Quantidade</label>
-                <input id="quantidade" name="quantidade" type="number" min="1" max="<?= (int) $produto['estoque'] ?>" value="1" required>
+                <input id="quantidade" name="quantidade" type="number" min="1" max="<?= (int) $produto['estoque'] ?>"
+                    value="1" required>
                 <button class="btn btn-primary" type="submit"><?= icon('carrinho') ?> Adicionar ao carrinho</button>
             </form>
         <?php else: ?>

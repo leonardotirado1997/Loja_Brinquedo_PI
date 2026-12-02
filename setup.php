@@ -76,28 +76,33 @@ require __DIR__ . '/includes/head.php';
                 <?= csrf_field() ?>
                 <div class="field">
                     <label for="nome_completo">Nome completo <span class="req">*</span></label>
-                    <input class="<?= e(trim(invalido($erros, 'nome_completo'))) ?>" id="nome_completo" name="nome_completo" maxlength="150" required value="<?= e($form['nome_completo']) ?>">
+                    <input class="<?= e(trim(invalido($erros, 'nome_completo'))) ?>" id="nome_completo" name="nome_completo"
+                        maxlength="150" required value="<?= e($form['nome_completo']) ?>">
                     <?= erro_campo($erros, 'nome_completo') ?>
                 </div>
                 <div class="field">
                     <label for="email">E-mail <span class="req">*</span></label>
-                    <input class="<?= e(trim(invalido($erros, 'email'))) ?>" id="email" name="email" type="email" maxlength="180" required autocomplete="username" value="<?= e($form['email']) ?>">
+                    <input class="<?= e(trim(invalido($erros, 'email'))) ?>" id="email" name="email" type="email"
+                        maxlength="180" required autocomplete="username" value="<?= e($form['email']) ?>">
                     <?= erro_campo($erros, 'email') ?>
                 </div>
                 <div class="field">
                     <label for="telefone">Telefone</label>
-                    <input class="<?= e(trim(invalido($erros, 'telefone'))) ?>" id="telefone" name="telefone" maxlength="20" value="<?= e($form['telefone']) ?>">
+                    <input class="<?= e(trim(invalido($erros, 'telefone'))) ?>" id="telefone" name="telefone" maxlength="20"
+                        value="<?= e($form['telefone']) ?>">
                     <?= erro_campo($erros, 'telefone') ?>
                 </div>
                 <div class="field">
                     <label for="senha">Senha <span class="req">*</span></label>
-                    <input class="<?= e(trim(invalido($erros, 'senha'))) ?>" id="senha" name="senha" type="password" minlength="6" required autocomplete="new-password">
+                    <input class="<?= e(trim(invalido($erros, 'senha'))) ?>" id="senha" name="senha" type="password"
+                        minlength="6" required autocomplete="new-password">
                     <small class="help">Mínimo de 6 caracteres. Escolha uma senha que só a equipe conheça.</small>
                     <?= erro_campo($erros, 'senha') ?>
                 </div>
                 <div class="field">
                     <label for="senha_confirmacao">Confirmar senha <span class="req">*</span></label>
-                    <input class="<?= e(trim(invalido($erros, 'senha_confirmacao'))) ?>" id="senha_confirmacao" name="senha_confirmacao" type="password" required autocomplete="new-password">
+                    <input class="<?= e(trim(invalido($erros, 'senha_confirmacao'))) ?>" id="senha_confirmacao"
+                        name="senha_confirmacao" type="password" required autocomplete="new-password">
                     <?= erro_campo($erros, 'senha_confirmacao') ?>
                 </div>
                 <p class="help">O cargo deste primeiro acesso será Administrador.</p>

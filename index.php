@@ -83,7 +83,8 @@ require __DIR__ . '/includes/header.php';
         <div class="empty">
             <?= icon('caixa') ?>
             <p>Nenhum brinquedo cadastrado ainda.</p>
-            <p style="margin-top: 12px;"><a class="btn btn-primary" href="<?= e(base_url('produtos/criar.php')) ?>">Cadastrar produto</a></p>
+            <p style="margin-top: 12px;"><a class="btn btn-primary"
+                    href="<?= e(base_url('produtos/criar.php')) ?>">Cadastrar produto</a></p>
         </div>
     <?php else: ?>
         <div class="table-wrap">
@@ -102,10 +103,13 @@ require __DIR__ . '/includes/header.php';
                     <?php foreach ($produtos as $produto): ?>
                         <tr>
                             <td><?= html_thumb($produto['imagem'], (string) $produto['nome']) ?></td>
-                            <td><a href="<?= e(base_url('produtos/visualizar.php?id=' . (int) $produto['id'])) ?>"><?= e($produto['nome']) ?></a></td>
+                            <td><a
+                                    href="<?= e(base_url('produtos/visualizar.php?id=' . (int) $produto['id'])) ?>"><?= e($produto['nome']) ?></a>
+                            </td>
                             <td><?= e($produto['categoria_nome']) ?></td>
                             <td class="money"><?= e(dinheiro($produto['preco'])) ?></td>
-                            <td class="<?= e(classe_estoque((int) $produto['estoque'])) ?>"><?= (int) $produto['estoque'] ?></td>
+                            <td class="<?= e(classe_estoque((int) $produto['estoque'])) ?>"><?= (int) $produto['estoque'] ?>
+                            </td>
                             <td><?= e(data_br($produto['criado_em'])) ?></td>
                         </tr>
                     <?php endforeach; ?>

@@ -124,68 +124,41 @@ require __DIR__ . '/includes/loja-header.php';
     <div class="carrossel-slides">
 
         <div class="carrossel-slide ativo">
-            <img
-                src="<?= e(asset('img/banners/banner-1.png')) ?>"
-                alt="Aniversário da Toy Mania com ofertas especiais"
-            >
+            <img src="<?= e(asset('img/banners/banner-1.png')) ?>" alt="Aniversário da Toy Mania com ofertas especiais">
         </div>
 
         <div class="carrossel-slide">
-            <img
-                src="<?= e(asset('img/banners/banner-2.png')) ?>"
-                alt="Oferta relâmpago da Toy Mania"
-                loading="lazy"
-            >
+            <img src="<?= e(asset('img/banners/banner-2.png')) ?>" alt="Oferta relâmpago da Toy Mania" loading="lazy">
         </div>
 
         <div class="carrossel-slide">
-            <img
-                src="<?= e(asset('img/banners/banner-3.png')) ?>"
-                alt="Diversão em dobro na Toy Mania"
-                loading="lazy"
-            >
+            <img src="<?= e(asset('img/banners/banner-3.png')) ?>" alt="Diversão em dobro na Toy Mania" loading="lazy">
         </div>
 
         <div class="carrossel-slide">
-            <img
-                src="<?= e(asset('img/banners/banner-4.png')) ?>"
-                alt="Novidades da Toy Mania"
-                loading="lazy"
-            >
+            <img src="<?= e(asset('img/banners/banner-4.png')) ?>" alt="Novidades da Toy Mania" loading="lazy">
         </div>
 
     </div>
 
-    <button class="carrossel-seta carrossel-anterior"
-        type="button"
-        aria-label="Banner anterior">
+    <button class="carrossel-seta carrossel-anterior" type="button" aria-label="Banner anterior">
         &#10094;
     </button>
 
-    <button class="carrossel-seta carrossel-proximo"
-        type="button"
-        aria-label="Próximo banner">
+    <button class="carrossel-seta carrossel-proximo" type="button" aria-label="Próximo banner">
         &#10095;
     </button>
 
     <div class="carrossel-indicadores" aria-label="Escolher banner">
 
-        <button class="carrossel-indicador ativo"
-            type="button"
-            aria-label="Ir para o banner 1"
+        <button class="carrossel-indicador ativo" type="button" aria-label="Ir para o banner 1"
             aria-current="true"></button>
 
-        <button class="carrossel-indicador"
-            type="button"
-            aria-label="Ir para o banner 2"></button>
+        <button class="carrossel-indicador" type="button" aria-label="Ir para o banner 2"></button>
 
-        <button class="carrossel-indicador"
-            type="button"
-            aria-label="Ir para o banner 3"></button>
+        <button class="carrossel-indicador" type="button" aria-label="Ir para o banner 3"></button>
 
-        <button class="carrossel-indicador"
-            type="button"
-            aria-label="Ir para o banner 4"></button>
+        <button class="carrossel-indicador" type="button" aria-label="Ir para o banner 4"></button>
 
     </div>
 
@@ -203,7 +176,8 @@ require __DIR__ . '/includes/loja-header.php';
                 <select id="categoria" name="categoria">
                     <option value="">Todas</option>
                     <?php foreach ($categorias as $item): ?>
-                        <option value="<?= (int) $item['id'] ?>" <?= $categoria === (int) $item['id'] ? 'selected' : '' ?>><?= e($item['nome']) ?></option>
+                        <option value="<?= (int) $item['id'] ?>" <?= $categoria === (int) $item['id'] ? 'selected' : '' ?>>
+                            <?= e($item['nome']) ?></option>
                     <?php endforeach; ?>
                 </select>
             </div>
@@ -237,7 +211,8 @@ require __DIR__ . '/includes/loja-header.php';
 <?php if (!$produtos): ?>
     <section class="card empty">
         <?= icon('caixa') ?>
-        <p><?= $temFiltro ? 'Nenhum brinquedo encontrado com esses filtros.' : 'A loja ainda não tem produtos ativos. Volte em breve.' ?></p>
+        <p><?= $temFiltro ? 'Nenhum brinquedo encontrado com esses filtros.' : 'A loja ainda não tem produtos ativos. Volte em breve.' ?>
+        </p>
     </section>
 <?php else: ?>
     <section class="vitrine" aria-label="Produtos da loja">

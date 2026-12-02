@@ -76,13 +76,14 @@ require __DIR__ . '/includes/head.php';
             <?= csrf_field() ?>
             <div class="field">
                 <label for="email">E-mail</label>
-                <input id="email" name="email" type="email" maxlength="180" required autofocus autocomplete="username" value="<?= e($emailLembrado) ?>">
+                <input id="email" name="email" type="email" maxlength="180" required autofocus autocomplete="username"
+                    value="<?= e($emailLembrado) ?>">
             </div>
             <div class="field">
                 <label for="senha">Senha</label>
                 <input id="senha" name="senha" type="password" required autocomplete="current-password">
             </div>
-            <button class="btn btn-primary btn-block" type="submit">Entrar</button>     
+            <button class="btn btn-primary btn-block" type="submit">Entrar</button>
         </form>
         <p class="loja-atalho"><a href="<?= e(base_url('loja.php')) ?>">Ver os brinquedos da loja</a></p>
     </section>

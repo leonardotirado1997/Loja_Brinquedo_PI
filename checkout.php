@@ -76,7 +76,8 @@ require __DIR__ . '/includes/loja-header.php';
 <section class="page-head">
     <div>
         <h1>Finalizar compra</h1>
-        <p>Escolha crédito, débito, Pix ou boleto. O pagamento desta loja é uma simulação: nada é cobrado de verdade.</p>
+        <p>Escolha crédito, débito, Pix ou boleto. O pagamento desta loja é uma simulação: nada é cobrado de verdade.
+        </p>
     </div>
 </section>
 
@@ -93,7 +94,7 @@ require __DIR__ . '/includes/loja-header.php';
                 'boleto' => ['Boleto', 'boleto'],
             ];
             foreach ($opcoes as $chave => [$rotulo, $icone]):
-            ?>
+                ?>
                 <label class="pagamento-opcao">
                     <input type="radio" name="forma" value="<?= e($chave) ?>" <?= $forma === $chave ? 'checked' : '' ?>>
                     <?= icon($icone) ?>
@@ -104,26 +105,33 @@ require __DIR__ . '/includes/loja-header.php';
 
         <?php $painelAtivo = ($forma === 'pix' || $forma === 'boleto') ? $forma : 'cartao'; ?>
         <div class="pagamento-painel" data-painel="cartao" <?= $painelAtivo === 'cartao' ? '' : 'hidden' ?>>
-            <p class="help">Guardamos só os 4 últimos dígitos. O CVV não fica salvo. Para testar, use 4242 4242 4242 4242, uma validade futura e um CVV de 3 dígitos.</p>
+            <p class="help">Guardamos só os 4 últimos dígitos. O CVV não fica salvo. Para testar, use 4242 4242 4242
+                4242, uma validade futura e um CVV de 3 dígitos.</p>
             <div class="form-grid">
                 <div class="field field-full">
                     <label for="cartao_nome">Nome no cartão</label>
-                    <input id="cartao_nome" name="cartao_nome" maxlength="80" autocomplete="cc-name" value="<?= e($cartao['nome']) ?>" <?= $painelAtivo === 'cartao' ? '' : 'disabled' ?>>
+                    <input id="cartao_nome" name="cartao_nome" maxlength="80" autocomplete="cc-name"
+                        value="<?= e($cartao['nome']) ?>" <?= $painelAtivo === 'cartao' ? '' : 'disabled' ?>>
                     <?= erro_campo($erros, 'cartao_nome') ?>
                 </div>
                 <div class="field field-full">
                     <label for="cartao_numero">Número do cartão</label>
-                    <input id="cartao_numero" name="cartao_numero" inputmode="numeric" maxlength="23" autocomplete="cc-number" placeholder="0000 0000 0000 0000" value="<?= e($cartao['numero']) ?>" <?= $painelAtivo === 'cartao' ? '' : 'disabled' ?>>
+                    <input id="cartao_numero" name="cartao_numero" inputmode="numeric" maxlength="23"
+                        autocomplete="cc-number" placeholder="0000 0000 0000 0000" value="<?= e($cartao['numero']) ?>"
+                        <?= $painelAtivo === 'cartao' ? '' : 'disabled' ?>>
                     <?= erro_campo($erros, 'cartao_numero') ?>
                 </div>
                 <div class="field">
                     <label for="cartao_validade">Validade</label>
-                    <input id="cartao_validade" name="cartao_validade" inputmode="numeric" maxlength="5" autocomplete="cc-exp" placeholder="MM/AA" value="<?= e($cartao['validade']) ?>" <?= $painelAtivo === 'cartao' ? '' : 'disabled' ?>>
+                    <input id="cartao_validade" name="cartao_validade" inputmode="numeric" maxlength="5"
+                        autocomplete="cc-exp" placeholder="MM/AA" value="<?= e($cartao['validade']) ?>"
+                        <?= $painelAtivo === 'cartao' ? '' : 'disabled' ?>>
                     <?= erro_campo($erros, 'cartao_validade') ?>
                 </div>
                 <div class="field">
                     <label for="cartao_cvv">CVV</label>
-                    <input id="cartao_cvv" name="cartao_cvv" inputmode="numeric" maxlength="4" autocomplete="cc-csc" placeholder="123" value="" <?= $painelAtivo === 'cartao' ? '' : 'disabled' ?>>
+                    <input id="cartao_cvv" name="cartao_cvv" inputmode="numeric" maxlength="4" autocomplete="cc-csc"
+                        placeholder="123" value="" <?= $painelAtivo === 'cartao' ? '' : 'disabled' ?>>
                     <?= erro_campo($erros, 'cartao_cvv') ?>
                 </div>
             </div>
@@ -134,7 +142,8 @@ require __DIR__ . '/includes/loja-header.php';
         </div>
 
         <div class="pagamento-painel" data-painel="boleto" <?= $painelAtivo === 'boleto' ? '' : 'hidden' ?>>
-            <p>Ao confirmar, o pedido gera uma linha digitável de demonstração, com vencimento em 3 dias. Esse boleto não pode ser pago em banco.</p>
+            <p>Ao confirmar, o pedido gera uma linha digitável de demonstração, com vencimento em 3 dias. Esse boleto
+                não pode ser pago em banco.</p>
         </div>
 
         <?php if ($erros): ?>
